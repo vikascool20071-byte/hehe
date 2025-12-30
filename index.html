@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Arcadey Cade</title>
+    <!-- Arcade font -->
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <style>
+        /* Body and background */
+        body {
+            margin: 0;
+            height: 100vh;
+            background: radial-gradient(circle at top left, #0f0c29, #302b63, #24243e);
+            color: #fff;
+            font-family: 'Press Start 2P', cursive;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        /* Neon title */
+        h1 {
+            font-size: 48px;
+            color: #00ffea;
+            text-shadow:
+                0 0 5px #00ffea,
+                0 0 10px #00ffea,
+                0 0 20px #00ffea,
+                0 0 40px #0ff,
+                0 0 80px #0ff;
+            margin-bottom: 50px;
+            animation: flicker 2s infinite;
+        }
+
+        /* Neon flicker animation */
+        @keyframes flicker {
+            0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% {
+                opacity: 1;
+            }
+            20%, 22%, 24%, 55% {
+                opacity: 0.4;
+            }
+        }
+
+        /* Box container */
+        .box {
+            background-color: rgba(0, 0, 0, 0.6);
+            padding: 50px;
+            border-radius: 20px;
+            box-shadow: 0 0 20px #00ffea, 0 0 40px #ff00ff, 0 0 60px #00ffea;
+        }
+
+        /* Buttons container */
+        .buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Neon buttons */
+        .btn {
+            background-color: #ff00ff;
+            border: 2px solid #00ffea;
+            padding: 15px 50px;
+            font-size: 16px;
+            color: #fff;
+            border-radius: 12px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            box-shadow: 0 0 10px #ff00ff, 0 0 20px #00ffea, 0 0 30px #ff00ff;
+            transition: all 0.3s ease-in-out;
+            text-transform: uppercase;
+        }
+
+        .btn:hover {
+            transform: scale(1.2);
+            box-shadow: 0 0 20px #00ffea, 0 0 40px #ff00ff, 0 0 60px #00ffea;
+        }
+
+        /* Optional animated background glow */
+        body::before {
+            content: "";
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            top: -50%;
+            left: -50%;
+            background: radial-gradient(circle at 30% 30%, #ff00ff, #00ffea, transparent 70%);
+            animation: rotate 20s linear infinite;
+            z-index: 0;
+        }
+
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Make sure box content is above background animation */
+        .box {
+            position: relative;
+            z-index: 1;
+        }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <h1>Arcadey Cade</h1>
+        <div class="buttons">
+            <a class="btn" href="https://scecret.my.canva.site/play" target="_blank">PLAY</a>
+            <a class="btn" href="https://www.canva.com/design/DAG8pT44i2M/kdqTYLyHm-xTuTOReIVlyg/view?utm_content=DAG8pT44i2M&utm_campaign=designshare&utm_medium=link2&utm_source=uniquelinks&utlId=hb690b7d615" target="_blank">SHOP</a>
+            <a class="btn" href="https://www.canva.com/design/DAG8pc6efh8/erlsajiffaD2ThJfGBg1bw/view?utm_content=DAG8pc6efh8&utm_campaign=designshare&utm_medium=link2&utm_source=uniquelinks&utlId=hfc4e50ae8f" target="_blank">EAT</a>
+        </div>
+    </div>
+</body>
+</html>
